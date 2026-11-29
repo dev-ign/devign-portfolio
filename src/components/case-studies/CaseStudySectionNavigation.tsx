@@ -116,7 +116,7 @@ const CaseStudySectionNavigation: React.FC<CaseStudySectionNavigationProps> = ({
 
   useEffect(() => {
     if (!isOpen) return undefined;
-    if (tone === 'mirembe') {
+    if (usesCompactMenu) {
       menuRef.current?.querySelector<HTMLButtonElement>('[role="menuitem"][aria-current="location"]')
         ?.focus({ preventScroll: true });
     }
@@ -139,7 +139,7 @@ const CaseStudySectionNavigation: React.FC<CaseStudySectionNavigationProps> = ({
       document.removeEventListener('mousedown', closeOnOutsidePress);
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [isOpen, tone, usesCompactMenu]);
+  }, [isOpen, usesCompactMenu]);
 
   const navigateToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
@@ -156,11 +156,11 @@ const CaseStudySectionNavigation: React.FC<CaseStudySectionNavigationProps> = ({
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
     window.history.replaceState(null, '', `#${sectionId}`);
-    if (tone === 'mirembe') section.querySelector<HTMLElement>('h1, h2')?.focus({ preventScroll: true });
+    if (usesCompactMenu) section.querySelector<HTMLElement>('h1, h2')?.focus({ preventScroll: true });
   };
 
   const moveMenuFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (tone !== 'mirembe' || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    if (!usesCompactMenu || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
     const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'));
     const current = buttons.findIndex((button) => button === document.activeElement);
     let next = event.key === 'ArrowDown' ? current + 1 : current - 1;
@@ -177,6 +177,9 @@ const CaseStudySectionNavigation: React.FC<CaseStudySectionNavigationProps> = ({
     <div ref={slotRef} data-case-study-tone={tone} className="relative z-[90] mt-12 h-[58px] w-full sm:mt-14">
       <div
         ref={menuRef}
+        onBlur={(event) => {
+          if (tone === 'donor-directory' && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+        }}
         data-testid="case-study-section-navigation"
         data-pinned={isPinned ? 'true' : 'false'}
         className={`z-[90] w-max transition-[filter] duration-300 ${
@@ -229,9 +232,12 @@ const CaseStudySectionNavigation: React.FC<CaseStudySectionNavigationProps> = ({
                     key={section.id}
                     type="button"
                     role="menuitem"
+                    tabIndex={tone === 'donor-directory' ? -1 : undefined}
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => navigateToSection(section.id)}
-                    className={`flex min-h-11 cursor-pointer items-center rounded-[12px] border px-3 py-2.5 text-left font-body text-[11px] leading-[1.25] transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white/70 ${
+                    className={`flex min-h-11 cursor-pointer items-center rounded-[12px] border px-3 py-2.5 text-left font-body leading-[1.25] transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white/70 ${
+                      tone === 'donor-directory' ? 'text-[13px]' : 'text-[11px]'
+                    } ${
                       isActive
                         ? colors.activeItem
                         : 'border-transparent bg-white/[0.025] text-white/52 hover:bg-white/[0.065] hover:text-white/84'

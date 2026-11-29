@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import CaseStudySectionNavigation, {
   type CaseStudySectionLink,
 } from './CaseStudySectionNavigation';
-import CaseStudyProjectDetails from './CaseStudyProjectDetails';
+import DonorDirectoryMetadata from './DonorDirectoryMetadata';
 import { donorDirectoryCaseStudyContent as content } from '../../data/donorDirectoryCaseStudy';
 import donorDirectoryHero from '../../assets/case-studies/donor-directory/donor-directory-hero.webp';
 import donorDirectoryDesignToProduction from '../../assets/case-studies/donor-directory/donor-directory-design-to-production.webp';
@@ -12,6 +12,7 @@ import DirectoryDemo, {
   type DirectoryDemoState,
 } from './donor-directory-demo/DirectoryDemo';
 import { useCaseStudyScrollReveal } from '../../hooks/useCaseStudyScrollReveal';
+import './DonorDirectoryCaseStudy.css';
 
 export const donorDirectorySectionLinks: CaseStudySectionLink[] = [
   { id: 'opportunity', label: 'The problem', menuLabel: 'Problem' },
@@ -26,7 +27,7 @@ export const donorDirectorySectionLinks: CaseStudySectionLink[] = [
 ];
 
 const sectionClassName =
-  'case-study-section donor-directory-top-level-section relative overflow-hidden border-t border-white/[0.055] px-6 pb-[clamp(56px,6vw,84px)] pt-[clamp(56px,6vw,84px)] sm:px-10 lg:px-14 xl:px-20';
+  'case-study-section donor-directory-top-level-section px-6 sm:px-10 lg:px-14 xl:px-20';
 
 const PortfolioAsset: React.FC<{
   src: string;
@@ -107,10 +108,9 @@ const LiveDirectoryDemo: React.FC<{
       return undefined;
     }
 
-    const requiredRatio = window.innerWidth < 640 ? 0.58 : window.innerWidth < 1024 ? 0.6 : 0.64;
     const observer = new IntersectionObserver(
-      ([entry]) => setIsVisible(entry.isIntersecting && entry.intersectionRatio >= requiredRatio),
-      { rootMargin: '-72px 0px -4% 0px', threshold: [0, requiredRatio] }
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: '-96px 0px -96px 0px' }
     );
     observer.observe(frameRef.current);
     return () => observer.disconnect();
@@ -127,8 +127,6 @@ const LiveDirectoryDemo: React.FC<{
       ref={frameRef}
       className={`donor-directory-live-figure donor-directory-live-figure--${variant} m-0`}
       data-testid={`live-directory-demo-${variant}`}
-      data-reveal="visual"
-      data-visual-variant={variant === 'anatomy' ? 'anatomy' : undefined}
     >
       <figcaption className="donor-directory-live-caption">
         <div>
@@ -137,7 +135,7 @@ const LiveDirectoryDemo: React.FC<{
         </div>
         <p>{instruction}</p>
         {isAnimated && (
-          <div className="donor-directory-playback" aria-label="Animation controls">
+          <div className="donor-directory-playback" role="group" aria-label="Animation controls">
             <span aria-hidden="true">{demoStageLabels[stage] ?? stage}</span>
             <button
               type="button"
@@ -162,7 +160,7 @@ const LiveDirectoryDemo: React.FC<{
         {children}
       </div>
       {isAnimated && (
-        <p className="sr-only">
+        <p className="sr-only donor-directory-playback-description">
           The complete interaction repeats every {ROW_TO_DRAWER_DURATION / 1000} seconds and pauses when it leaves the viewport.
         </p>
       )}
@@ -173,21 +171,16 @@ const LiveDirectoryDemo: React.FC<{
 const SectionTitle: React.FC<{
   id: string;
   heading: string;
-  intro?: string;
-  maxWidth?: string;
-}> = ({ id, heading, intro, maxWidth = 'max-w-[960px]' }) => (
-  <header className={maxWidth} data-reveal="intro">
-    <h2
-      id={`${id}-title`}
-      className="m-0 font-disp text-[clamp(40px,5.5vw,76px)] font-extrabold leading-[0.96] tracking-[-0.05em] text-white"
-    >
-      {heading}
-    </h2>
-    {intro && (
-      <p className="mb-0 mt-6 max-w-[740px] font-body text-[clamp(16px,1.45vw,21px)] leading-[1.72] text-white/70">
-        {intro}
-      </p>
-    )}
+  intro: string;
+  split?: boolean;
+  children?: React.ReactNode;
+}> = ({ id, heading, intro, split = false, children }) => (
+  <header className={`donor-directory-section-header${split ? ' donor-directory-section-header--split' : ''}`}>
+    <h2 id={`${id}-title`} tabIndex={-1}>{heading}</h2>
+    <div className="donor-directory-section-summary">
+      <p className="donor-directory-section-intro">{intro}</p>
+      {children}
+    </div>
   </header>
 );
 
@@ -196,31 +189,31 @@ const DonorDirectoryHero: React.FC = () => (
     id="hero"
     aria-labelledby="donor-directory-title"
     data-case-study-section="hero"
-    className="relative px-6 pb-12 pt-24 sm:px-10 sm:pb-16 sm:pt-28 lg:px-14 xl:px-20"
+    className="relative px-6 pb-12 pt-[88px] sm:px-10 sm:pb-16 sm:pt-24 lg:px-14 xl:px-20"
   >
     <div data-reveal="hero" className="relative mx-auto w-full max-w-[1320px]">
       <div data-hero-copy className="mx-auto max-w-[1020px] text-center">
-        <p className="m-0 font-body text-[12px] font-medium text-[#E1C2F3]/72">{content.hero.eyebrow}</p>
+        <p className="m-0 font-body text-[13px] font-medium text-[#FAF2FF]">{content.hero.eyebrow}</p>
         <h1
           id="donor-directory-title"
-          className="m-0 mt-5 font-disp text-[clamp(42px,7vw,104px)] font-extrabold leading-[0.9] tracking-[-0.055em] text-white"
+          className="m-0 mt-3.5 font-disp text-[clamp(42px,7vw,96px)] font-extrabold leading-[0.94] tracking-[-0.04em] text-white"
         >
           {content.hero.title}
         </h1>
-        <p className="mx-auto mb-0 mt-6 max-w-[860px] font-body text-[clamp(16px,1.7vw,22px)] leading-[1.65] tracking-[-0.015em] text-white/72">
+        <p className="mx-auto mb-0 mt-4 max-w-[860px] font-body text-[clamp(16px,1.7vw,22px)] leading-[1.55] tracking-[-0.015em] text-[#F4E9FA]">
           {content.hero.subtitle}
         </p>
       </div>
 
-      <section aria-labelledby="project-details-title" className="mx-auto mt-8 max-w-[1030px]">
+      <section aria-labelledby="project-details-title" className="mx-auto mt-6 max-w-[1080px]">
         <h2 id="project-details-title" className="sr-only">Project details</h2>
-        <CaseStudyProjectDetails items={content.hero.quickFacts} />
-        <p className="mx-auto mb-0 mt-5 max-w-[80ch] text-center font-body text-[12px] leading-[1.65] text-white/64">
+        <DonorDirectoryMetadata />
+        <p className="mx-auto mb-0 mt-4 max-w-[86ch] text-center font-body text-[14px] leading-[1.55] text-[#F7E9FB]">
           {content.hero.nda}
         </p>
       </section>
 
-      <div className="mt-8 flex w-full justify-center sm:mt-10">
+      <div className="mt-6 flex w-full justify-center sm:mt-7">
         <PortfolioAsset
           src={donorDirectoryHero}
           alt="Top of a reconstructed donor directory showing navigation, search, filters, and a donor results table."
@@ -248,18 +241,14 @@ const OpportunitySection: React.FC = () => (
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
-      <SectionTitle id="opportunity" heading={content.opportunity.heading} />
-      <div data-reveal="text" className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-12">
-        {content.opportunity.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="m-0 max-w-[600px] font-body text-[16px] leading-[1.76] text-white/68">{paragraph}</p>
-        ))}
+    <div className="donor-directory-section-inner">
+      <SectionTitle id="opportunity" heading={content.opportunity.heading} intro={content.opportunity.paragraphs[0]} split>
+        <p className="donor-directory-prose">{content.opportunity.paragraphs[1]}</p>
+      </SectionTitle>
+      <div className="donor-directory-section-block donor-directory-framing-question">
+        <span className="donor-directory-quotation-mark" aria-hidden="true" data-reveal="accent">“</span>
+        <p>{content.opportunity.problem}</p>
       </div>
-      <blockquote data-reveal="text" className="m-0 mt-10 max-w-[980px] border-l-2 border-[#D7A9F0]/42 pl-6 sm:pl-8">
-        <p className="m-0 font-disp text-[clamp(22px,2.6vw,36px)] font-bold leading-[1.25] tracking-[-0.03em] text-white/86">
-          {content.opportunity.problem}
-        </p>
-      </blockquote>
     </div>
   </section>
 );
@@ -272,30 +261,34 @@ const ResearchSection: React.FC = () => (
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
-      <SectionTitle id="research" heading={content.research.heading} intro={content.research.approach} maxWidth="max-w-[1100px]" />
-      <p data-reveal="text" className="mb-0 mt-6 max-w-[800px] font-body text-[16px] leading-[1.76] text-white/68">{content.research.participants}</p>
-      <div data-reveal="text" className="mt-9 max-w-[1060px] border-t border-white/14 pt-6">
-        <h3 className="m-0 font-disp text-[23px] font-bold tracking-[-0.025em] text-white/90">{content.research.questionsHeading}</h3>
-        <p className="mb-0 mt-3 font-body text-[14px] leading-[1.7] text-white/64">{content.research.questionsContext}</p>
-        <ul className="mb-0 mt-5 grid list-disc gap-x-12 gap-y-4 pl-5 font-body text-[15px] leading-[1.72] text-white/78 md:grid-cols-2">
+    <div className="donor-directory-section-inner">
+      <SectionTitle id="research" heading={content.research.heading} intro={content.research.approach} split>
+        <p className="donor-directory-prose">{content.research.participants}</p>
+      </SectionTitle>
+      <section aria-labelledby="research-questions-title" className="donor-directory-section-block donor-directory-questions">
+        <div>
+          <h3 id="research-questions-title" className="donor-directory-evidence-title">{content.research.questionsHeading}</h3>
+          <p className="donor-directory-evidence-copy">{content.research.questionsContext}</p>
+        </div>
+        <ol className="donor-directory-questions-list">
           {content.research.questions.map((question) => <li key={question}>{question}</li>)}
-        </ul>
-      </div>
-      <div data-reveal="card-group" className="mt-10">
-        <h3 className="m-0 font-disp text-[23px] font-bold tracking-[-0.025em] text-white/90">{content.research.findingsHeading}</h3>
-        <div className="mt-6 grid gap-x-12 gap-y-6 lg:grid-cols-3">
-          {content.research.findings.map((finding) => (
-            <article key={finding.title} className="border-t border-[#D8AEF0]/24 pt-5">
-              <h4 className="m-0 font-disp text-[21px] font-bold tracking-[-0.025em] text-white/90">{finding.title}</h4>
-              <p className="mb-0 mt-3 max-w-[600px] font-body text-[15px] leading-[1.72] text-white/68">{finding.body}</p>
+        </ol>
+      </section>
+      <section aria-labelledby="research-findings-title" className="donor-directory-section-block">
+        <h3 id="research-findings-title" className="donor-directory-evidence-title">{content.research.findingsHeading}</h3>
+        <div className="donor-directory-findings">
+          {content.research.findings.map((finding, index) => (
+            <article key={finding.title} className="donor-directory-finding">
+              <span aria-hidden="true" className="donor-directory-insight-number">{String(index + 1).padStart(2, '0')}</span>
+              <h4 className="donor-directory-evidence-title">{finding.title}</h4>
+              <p className="donor-directory-evidence-copy">{finding.body}</p>
             </article>
           ))}
         </div>
-      </div>
-      <div data-reveal="text" className="mt-9 max-w-[900px] border-l-2 border-[#D7A9F0]/42 pl-6 sm:pl-8">
-        <h3 className="m-0 font-disp text-[23px] font-bold tracking-[-0.025em] text-white/90">{content.research.shiftHeading}</h3>
-        <p className="mb-0 mt-3 font-body text-[16px] leading-[1.76] text-white/70">{content.research.shift}</p>
+      </section>
+      <div className="donor-directory-section-block donor-directory-research-shift">
+        <h3 className="donor-directory-evidence-title">{content.research.shiftHeading}</h3>
+        <p className="donor-directory-prose">{content.research.shift}</p>
       </div>
     </div>
   </section>
@@ -309,65 +302,69 @@ const DesignPrioritiesSection: React.FC = () => (
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
+    <div className="donor-directory-section-inner">
       <SectionTitle id="design-priorities" heading={content.priorities.heading} intro={content.priorities.intro} />
-      <dl data-reveal="card-group" className="mb-0 mt-9 grid max-w-[1180px] gap-x-12 gap-y-6 md:grid-cols-2">
-        {content.priorities.items.map((item) => (
-          <div key={item.need} className="border-t border-white/14 pt-5">
-            <dt className="font-body text-[14px] leading-[1.7] text-white/68">{item.need}</dt>
-            <dd className="mb-0 ml-0 mt-2 font-disp text-[20px] font-bold leading-[1.4] tracking-[-0.025em] text-white/90">
-              <a href={`#${item.target}`} className="rounded-sm underline decoration-white/25 underline-offset-4 transition hover:decoration-white/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80">
-                {item.decision}
-              </a>
-            </dd>
-          </div>
+      <div className="donor-directory-section-block donor-directory-priorities">
+        {content.research.findings.map(({ title, priority, decisions }, index) => (
+          <article className="donor-directory-priority" key={title}>
+            <div className="donor-directory-priority-finding">
+              <span aria-hidden="true" className="donor-directory-insight-number">{String(index + 1).padStart(2, '0')}</span>
+              <p><span className="sr-only">Research finding </span>{title}</p>
+            </div>
+            <h3 className="donor-directory-evidence-title"><span className="sr-only">Design priority </span>{priority}</h3>
+            <ul className="donor-directory-priority-links" aria-label="Product decisions">
+              {decisions.map(({ label, target }) => (
+                <li key={label}><a href={`#${target}`}>{label}</a></li>
+              ))}
+            </ul>
+          </article>
         ))}
-      </dl>
-      <p data-reveal="text" className="mb-0 mt-8 max-w-[900px] font-body text-[14px] leading-[1.72] text-white/64">{content.priorities.scope}</p>
+      </div>
       <WorkflowModel />
+      <p className="donor-directory-section-block donor-directory-prose">{content.priorities.scope}</p>
     </div>
   </section>
 );
 
 const WorkflowModel: React.FC = () => (
-  <div data-reveal="card-group" className="donor-directory-workflow-model mt-10" aria-label="Donor directory workflow model">
+  // Safari can drop the implicit list role when list markers are replaced.
+  // eslint-disable-next-line jsx-a11y/no-redundant-roles
+  <ol className="donor-directory-sequence donor-directory-workflow donor-directory-section-block" role="list" aria-label="Donor directory workflow">
     {content.experience.flow.map((step, index) => (
-      <React.Fragment key={step}>
-        <div>
-          <strong>{step}</strong>
-          <span>{content.experience.flowDetails[index]}</span>
-        </div>
-        {index < content.experience.flow.length - 1 && <i aria-hidden="true">→</i>}
-      </React.Fragment>
+      <li key={step}>
+        <strong>{step}</strong>
+        <span>{content.experience.flowDetails[index]}</span>
+      </li>
     ))}
-  </div>
+  </ol>
 );
 
 const DiscoverySection: React.FC = () => (
   <section
     id="discovery"
+    tabIndex={-1}
     aria-labelledby="discovery-title"
     data-case-study-section="discovery"
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
-      <SectionTitle id="discovery" heading={content.experience.heading} intro={content.experience.intro} maxWidth="max-w-[1060px]" />
+    <div className="donor-directory-section-inner">
+      <SectionTitle id="discovery" heading={content.experience.heading} intro={content.experience.intro} />
 
-      <div data-reveal="card-group" className="mt-9 grid max-w-[1180px] gap-6 md:grid-cols-2 md:gap-12">
+      <div className="donor-directory-section-block donor-directory-paired-notes">
         {[content.experience.tables, content.experience.navigation].map((item) => (
-          <article key={item.heading} className="border-t border-white/14 pt-5">
-            <h3 className="m-0 font-disp text-[21px] font-bold tracking-[-0.025em] text-white/86">{item.heading}</h3>
-            <p className="mb-0 mt-3 max-w-[550px] font-body text-[15px] leading-[1.72] text-white/68">{item.body}</p>
+          <article key={item.heading}>
+            <h3 className="donor-directory-evidence-title">{item.heading}</h3>
+            <p className="donor-directory-evidence-copy">{item.body}</p>
           </article>
         ))}
       </div>
 
-      <div className="mt-8">
+      <div className="donor-directory-section-block">
         <LiveDirectoryDemo
           state="default"
           title="Find a person, then refine the results"
-          instruction="Try “Martinez” and High engagement. Clear those controls to explore sorting and pagination, or open a donor to inspect their context."
+          instruction="Search for “Martinez,” then filter by High engagement. Watch the result count change. Clear the search and filter to try sorting and pagination."
           variant="discovery"
         />
       </div>
@@ -378,33 +375,37 @@ const DiscoverySection: React.FC = () => (
 const DonorContextSection: React.FC = () => (
   <section
     id="donor-context"
+    tabIndex={-1}
     aria-labelledby="donor-context-title"
     data-case-study-section="donor-context"
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
+    <div className="donor-directory-section-inner">
       <SectionTitle id="donor-context" heading={content.experience.donorContext.heading} intro={content.experience.donorContext.body} />
-      <div data-reveal="card-group" className="mt-9 grid max-w-[980px] gap-5 sm:grid-cols-2">
+      <div className="donor-directory-section-block donor-directory-paired-notes donor-directory-drawer-comparison">
         {content.experience.donorContext.comparison.map((option) => (
-          <article key={option.title} className="border-t border-white/14 pt-5">
-            <h3 className="m-0 font-disp text-[21px] font-bold tracking-[-0.025em] text-white/86">{option.title}</h3>
-            <p className="mb-0 mt-3 max-w-[420px] font-body text-[14px] leading-[1.7] text-white/64">{option.body}</p>
+          <article key={option.title} className={option.chosen ? 'donor-directory-chosen-option' : undefined}>
+            <h3 className="donor-directory-evidence-title">
+              {option.title}
+              {option.chosen && <span className="donor-directory-chosen-label">Chosen approach</span>}
+            </h3>
+            <p className="donor-directory-evidence-copy">{option.body}</p>
           </article>
         ))}
       </div>
-      <div className="mt-9">
+      <div className="donor-directory-section-block">
         <LiveDirectoryDemo
           state="row-to-drawer"
-          title="Directory remains visible; donor context comes forward"
-          instruction="This sequence illustrates inspection and return. Try the drawer yourself in either interactive directory above, including Overview, History, Details, and Request First Draft."
+          title="Open a donor without losing your place"
+          instruction="The drawer keeps the directory ready for your return. To try the tabs, Request First Draft, and return to the same row, open a donor in either interactive directory above."
           variant="hero"
         />
       </div>
 
-      <div data-reveal="text" className="mt-8 max-w-[800px]">
-        <h3 className="m-0 font-disp text-[23px] font-bold tracking-[-0.025em] text-white/90">{content.experience.donorContext.aiHeading}</h3>
-        <p className="mb-0 mt-3 font-body text-[16px] leading-[1.76] text-white/70">{content.experience.donorContext.ai}</p>
+      <div className="donor-directory-section-block">
+        <h3 className="donor-directory-evidence-title">{content.experience.donorContext.aiHeading}</h3>
+        <p className="donor-directory-evidence-copy">{content.experience.donorContext.ai}</p>
       </div>
     </div>
   </section>
@@ -413,25 +414,25 @@ const DonorContextSection: React.FC = () => (
 const BulkActionsSection: React.FC = () => (
   <section
     id="bulk-actions"
+    tabIndex={-1}
     aria-labelledby="bulk-actions-title"
     data-case-study-section="bulk-actions"
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
-      <SectionTitle id="bulk-actions" heading={content.experience.bulkActions.heading} intro={content.experience.bulkActions.body} />
-      <p data-reveal="text" className="mb-0 mt-6 max-w-[720px] border-l border-[#D4A5EF]/32 pl-5 font-body text-[14px] leading-[1.72] text-white/60">
-        {content.experience.bulkActions.scope}
-      </p>
-      <div className="mt-10 sm:mt-12">
+    <div className="donor-directory-section-inner">
+      <SectionTitle id="bulk-actions" heading={content.experience.bulkActions.heading} intro={content.experience.bulkActions.body}>
+        <p className="donor-directory-prose">{content.experience.bulkActions.scope}</p>
+      </SectionTitle>
+      <div className="donor-directory-section-block">
         <LiveDirectoryDemo
           state="selected"
-          title="Progressive disclosure based on selection"
+          title="Selection reveals bulk actions"
           instruction="Select or clear records to see bulk controls appear only when they are relevant."
           variant="bulk"
         />
       </div>
-      <p data-reveal="text" className="mb-0 mt-7 max-w-[900px] font-body text-[15px] leading-[1.72] text-white/68">{content.experience.bulkActions.consideration}</p>
+      <p className="donor-directory-section-block donor-directory-prose">{content.experience.bulkActions.consideration}</p>
     </div>
   </section>
 );
@@ -444,27 +445,24 @@ const SystemsSection: React.FC = () => (
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
-      <SectionTitle id="reusable-system" heading={content.systems.heading} maxWidth="max-w-[1100px]" />
-      <div data-reveal="text" className="mt-7 grid max-w-[1060px] gap-5 md:grid-cols-2 md:gap-10">
-        {content.systems.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="m-0 font-body text-[16px] leading-[1.74] text-white/68">{paragraph}</p>
-        ))}
-      </div>
-      <div data-reveal="card-group" className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="donor-directory-section-inner">
+      <SectionTitle id="reusable-system" heading={content.systems.heading} intro={content.systems.paragraphs[0]} split>
+        <p className="donor-directory-prose">{content.systems.paragraphs[1]}</p>
+      </SectionTitle>
+      <div className="donor-directory-section-block donor-directory-paired-notes donor-directory-system-patterns">
         {[
           ['Search and filters', 'Clear input, active states, and a recoverable no-results view.'],
           ['Table and selection', 'Stable row identity, readable hierarchy, and contextual bulk controls.'],
           ['Donor context', 'A drawer with focused details, keyboard tabs, and focus return.'],
           ['Feedback and states', 'Loading, empty, error, and action states specified alongside the ideal path.'],
         ].map(([title, description]) => (
-          <article key={title} className="rounded-[18px] border border-white/10 bg-white/[0.035] p-5 sm:p-6">
-            <h3 className="m-0 font-disp text-[20px] font-bold tracking-[-0.025em] text-white/90">{title}</h3>
-            <p className="mb-0 mt-3 font-body text-[14px] leading-[1.65] text-white/66">{description}</p>
+          <article key={title}>
+            <h3 className="donor-directory-evidence-title">{title}</h3>
+            <p className="donor-directory-evidence-copy">{description}</p>
           </article>
         ))}
       </div>
-      <p data-reveal="text" className="mb-0 mt-7 max-w-[900px] font-body text-[15px] leading-[1.72] text-white/66">{content.experience.states.body}</p>
+      <p className="donor-directory-section-block donor-directory-prose">{content.experience.states.body}</p>
     </div>
   </section>
 );
@@ -477,27 +475,29 @@ const ImplementationSection: React.FC = () => (
     data-testid="case-study-section"
     className={sectionClassName}
   >
-    <div className="mx-auto max-w-[1320px]">
-      <SectionTitle id="implementation" heading={content.implementation.heading} intro={content.implementation.body} maxWidth="max-w-[1060px]" />
-      <div data-reveal="text" className="donor-directory-production-flow mt-9" aria-label="Design and implementation workflow">
-        {content.implementation.steps.map((step, index) => (
-          <React.Fragment key={step}>
-            <span>{step}</span>
-            {index < content.implementation.steps.length - 1 && <i aria-hidden="true">→</i>}
-          </React.Fragment>
-        ))}
+    <div className="donor-directory-section-inner">
+      <SectionTitle id="implementation" heading={content.implementation.heading} intro={content.implementation.body} />
+      <div className="donor-directory-section-block donor-directory-implementation">
+        <ol className="donor-directory-sequence donor-directory-specification" aria-label="Design and implementation workflow">
+          {content.implementation.steps.map((step) => <li key={step}>{step}</li>)}
+        </ol>
+        <PortfolioAsset
+          src={donorDirectoryDesignToProduction}
+          alt="Side-by-side design specification and reconstructed React component implementation, connected by tokens, variants, composition, Material UI, and keyboard behavior."
+          assetId="donor-directory-design-to-production"
+          aspectRatio="16 / 10"
+          width={2400}
+          height={1500}
+          reveal="none"
+        />
+        <div>
+          <h3 className="donor-directory-evidence-title">Interaction details carried into QA</h3>
+          <p className="donor-directory-evidence-copy">{content.quality.body}</p>
+          <a className="donor-directory-image-link" href={donorDirectoryDesignToProduction} target="_blank" rel="noreferrer">
+            Open the full-size implementation image <span className="sr-only">in a new tab</span>
+          </a>
+        </div>
       </div>
-      <PortfolioAsset
-        src={donorDirectoryDesignToProduction}
-        alt="Side-by-side design specification and reconstructed React component implementation, connected by tokens, variants, composition, Material UI, and keyboard behavior."
-        assetId="donor-directory-design-to-production"
-        aspectRatio="16 / 10"
-        width={2400}
-        height={1500}
-        className="mt-10 sm:mt-12"
-      />
-
-      <p data-reveal="text" className="mb-0 mt-7 max-w-[900px] font-body text-[15px] leading-[1.72] text-white/66">{content.quality.body}</p>
     </div>
   </section>
 );
@@ -510,34 +510,42 @@ const OutcomeSection: React.FC = () => (
     data-testid="case-study-section"
     className={`${sectionClassName} donor-directory-impact-section`}
   >
-    <div className="mx-auto max-w-[1320px]">
+    <div className="donor-directory-section-inner">
       <SectionTitle id="outcome" heading={content.outcome.heading} intro={content.outcome.intro} />
-      <div data-reveal="card-group" className="mt-12 grid max-w-[1180px] gap-x-12 gap-y-9 lg:grid-cols-3">
-        {content.outcome.items.map((item) => (
-          <article key={item.title} className="border-t border-[#D8AEF0]/24 pt-6">
-            <h3 className="m-0 font-disp text-[clamp(23px,2.2vw,31px)] font-bold leading-[1.12] tracking-[-0.03em] text-white/92">{item.title}</h3>
-            <p className="mb-0 mt-4 max-w-[350px] font-body text-[15px] leading-[1.72] text-white/66">{item.body}</p>
-          </article>
-        ))}
+      <div role="group" aria-label="Reported outcomes" className="donor-directory-section-block donor-directory-outcome-signals">
+        <article className="donor-directory-usage-signal">
+          <h3 className="donor-directory-evidence-title">{content.outcome.usage.title}</h3>
+          <p className="donor-directory-evidence-copy">{content.outcome.usage.body}</p>
+        </article>
+        <div className="donor-directory-outcome-feedback">
+          {content.outcome.feedback.map((item) => (
+            <article key={item.title}>
+              <h3 className="donor-directory-evidence-title">{item.title}</h3>
+              <p className="donor-directory-evidence-copy">{item.body}</p>
+            </article>
+          ))}
+        </div>
       </div>
-      <div data-reveal="text" className="mt-10 max-w-[1180px] border-t border-white/14 pt-6">
-        <h3 className="m-0 font-disp text-[23px] font-bold tracking-[-0.025em] text-white/90">{content.outcome.measurementHeading}</h3>
-        <p className="mb-0 mt-3 max-w-[800px] font-body text-[15px] leading-[1.72] text-white/68">{content.outcome.measurementContext}</p>
-        <ul className="mb-0 mt-5 grid list-disc gap-x-12 gap-y-3 pl-5 font-body text-[15px] leading-[1.72] text-white/72 md:grid-cols-2">
+      <section aria-labelledby="outcome-measurement-title" className="donor-directory-section-block donor-directory-measurement">
+        <div>
+          <h3 id="outcome-measurement-title" className="donor-directory-evidence-title">{content.outcome.measurementHeading}</h3>
+          <p className="donor-directory-evidence-copy">{content.outcome.measurementContext}</p>
+        </div>
+        <ul className="donor-directory-evidence-list">
           {content.outcome.measures.map((measure) => <li key={measure}>{measure}</li>)}
         </ul>
-      </div>
-      <div data-reveal="text" className="mx-auto mt-12 max-w-[820px] text-center">
-        <h3 className="m-0 font-disp text-[clamp(23px,2.2vw,31px)] font-bold leading-[1.12] tracking-[-0.03em] text-white/92">{content.reflection.heading}</h3>
-        <p className="mx-auto mb-0 mt-6 max-w-[720px] font-body text-[clamp(16px,1.7vw,22px)] leading-[1.68] text-white/70">{content.reflection.body}</p>
-        <nav aria-label="Continue exploring" className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link to="/case-studies/gravyty-template-manager" className="inline-flex min-h-11 items-center rounded-full border border-[#D4A5EF]/34 bg-[#D4A5EF]/12 px-5 py-3 font-body text-[11px] font-semibold text-white/84 no-underline transition hover:border-[#D4A5EF]/58 hover:bg-[#D4A5EF]/18 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80">
+      </section>
+      <div className="donor-directory-section-block donor-directory-reflection">
+        <h3 className="donor-directory-evidence-title">{content.reflection.heading}</h3>
+        <p className="donor-directory-section-intro">{content.reflection.body}</p>
+        <nav aria-label="Continue exploring" className="mt-8 flex flex-wrap items-center gap-3">
+          <Link to="/case-studies/gravyty-template-manager" className="inline-flex min-h-11 items-center rounded-full border border-[#D4A5EF]/34 bg-[#D4A5EF]/12 px-5 py-3 font-body text-[13px] font-semibold text-[#FAF2FF] no-underline transition hover:border-[#D4A5EF]/58 hover:bg-[#D4A5EF]/18 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80">
             View the Template Manager case study ↗
           </Link>
-          <Link to="/portfolio#donor-directory" className="inline-flex min-h-11 items-center rounded-full border border-white/13 bg-white/[0.055] px-5 py-3 font-body text-[11px] font-medium text-white/62 no-underline backdrop-blur-md transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80">
+          <Link to="/portfolio#donor-directory" className="inline-flex min-h-11 items-center rounded-full border border-white/13 bg-white/[0.055] px-5 py-3 font-body text-[13px] font-medium text-[#F4E9FA] no-underline backdrop-blur-md transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80">
             Back to Portfolio
           </Link>
-          <Link to="/work-with-me" className="inline-flex min-h-11 items-center px-3 py-3 font-body text-[11px] font-medium text-white/48 no-underline transition hover:text-white/82 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80">
+          <Link to="/work-with-me" className="inline-flex min-h-11 items-center px-3 py-3 font-body text-[13px] font-medium text-[#EEDCF6] no-underline transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80">
             Work with DevignUX
           </Link>
         </nav>

@@ -25,6 +25,7 @@ export const useCaseStudyScrollReveal = (rootRef: React.RefObject<HTMLElement | 
       if (!root) return undefined;
 
       const media = gsap.matchMedia();
+      const revealedMetadataCards = new WeakSet<HTMLElement>();
       let refreshTimer = 0;
       let isActive = true;
 
@@ -55,7 +56,7 @@ export const useCaseStudyScrollReveal = (rootRef: React.RefObject<HTMLElement | 
             `${CASE_STUDY_MOTION_TRIGGER_PREFIX}-${breakpoint}-${type}-${triggerIndex++}`;
 
           const allMotionTargets = root.querySelectorAll<HTMLElement>(
-            '[data-reveal], [data-hero-copy], [data-hero-metadata], [data-reveal-hero-visual], [data-visual-direction]'
+            '[data-reveal], [data-hero-copy], [data-hero-metadata-card], [data-reveal-hero-visual], [data-visual-direction]'
           );
 
           if (reduceMotion) {
@@ -66,7 +67,6 @@ export const useCaseStudyScrollReveal = (rootRef: React.RefObject<HTMLElement | 
 
           const hero = root.querySelector<HTMLElement>('[data-reveal="hero"]');
           const heroCopy = hero?.querySelector<HTMLElement>('[data-hero-copy]');
-          const heroMetadata = hero?.querySelector<HTMLElement>('[data-hero-metadata]');
           const heroVisual = hero?.querySelector<HTMLElement>('[data-reveal-hero-visual]');
           const shouldAnimateHero =
             hero && window.scrollY < 120 && window.location.hash.length === 0;
@@ -93,22 +93,33 @@ export const useCaseStudyScrollReveal = (rootRef: React.RefObject<HTMLElement | 
               );
             }
 
-            if (heroMetadata) {
-              heroTimeline.fromTo(
-                heroMetadata,
+            hero.querySelectorAll<HTMLElement>('[data-hero-metadata-card]').forEach((card, index) => {
+              if (revealedMetadataCards.has(card)) return;
+
+              const { metadata } = CASE_STUDY_MOTION.hero;
+              gsap.fromTo(
+                card,
                 {
-                  opacity: CASE_STUDY_MOTION.hero.metadata.initialOpacity,
-                  willChange: 'opacity',
+                  opacity: metadata.initialOpacity,
+                  y: metadata.distance,
                 },
                 {
                   opacity: 1,
-                  duration: CASE_STUDY_MOTION.hero.metadata.duration,
+                  y: 0,
+                  duration: metadata.duration,
+                  delay: index * metadata.stagger,
                   ease: CASE_STUDY_MOTION.ease.editorial,
-                  clearProps: 'opacity,willChange',
-                },
-                CASE_STUDY_MOTION.hero.metadata.start
+                  clearProps: 'opacity,transform',
+                  onStart: () => { revealedMetadataCards.add(card); },
+                  scrollTrigger: {
+                    id: triggerId('hero-card'),
+                    trigger: card,
+                    start: 'top 98%',
+                    once: true,
+                  },
+                }
               );
-            }
+            });
 
             if (heroVisual) {
               heroTimeline.fromTo(
@@ -129,13 +140,13 @@ export const useCaseStudyScrollReveal = (rootRef: React.RefObject<HTMLElement | 
               );
             }
           } else if (hero) {
-            clearMotionStyles([heroCopy, heroMetadata, heroVisual].filter(Boolean));
+            clearMotionStyles([heroCopy, heroVisual].filter(Boolean));
           }
 
           const createEditorialReveal = (
             target: HTMLElement,
             preset: CaseStudyRevealPreset,
-            type: 'intro' | 'card-group' | 'text'
+            type: 'intro' | 'card-group' | 'text' | 'accent'
           ) => {
             gsap.fromTo(
               target,
@@ -171,6 +182,10 @@ export const useCaseStudyScrollReveal = (rootRef: React.RefObject<HTMLElement | 
 
           root.querySelectorAll<HTMLElement>('[data-reveal="text"]').forEach((text) => {
             createEditorialReveal(text, presets.text, 'text');
+          });
+
+          root.querySelectorAll<HTMLElement>('[data-reveal="accent"]').forEach((accent) => {
+            createEditorialReveal(accent, CASE_STUDY_MOTION.accent, 'accent');
           });
 
           root.querySelectorAll<HTMLElement>('[data-reveal="visual"]').forEach((visual) => {

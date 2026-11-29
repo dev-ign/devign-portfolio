@@ -23,6 +23,7 @@ export const CASE_STUDY_MOTION = {
     editorial: 'power2.out',
     visual: 'power3.out',
   },
+  accent: { duration: 0.48, distance: 6, start: 'top 96%', initialOpacity: 0.55 },
   hero: {
     copy: {
       duration: 0.82,
@@ -30,9 +31,10 @@ export const CASE_STUDY_MOTION = {
       initialOpacity: 0.2,
     },
     metadata: {
-      duration: 0.55,
-      start: 0.08,
-      initialOpacity: 0.25,
+      duration: 0.48,
+      distance: 8,
+      stagger: 0.032,
+      initialOpacity: 0.3,
     },
     visual: {
       duration: 0.82,

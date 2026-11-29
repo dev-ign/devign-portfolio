@@ -49,16 +49,31 @@ export const donorDirectoryCaseStudyContent = {
       {
         title: 'Control over discovery',
         body: 'Users wanted to find specific donors and filter by criteria that mattered to them. They didn’t always want the AI to decide whom they should engage.',
+        priority: 'Let fundraisers choose whom to review',
+        decisions: [
+          { label: 'Search and filtering', target: 'discovery' },
+          { label: 'Readable tables, sorting, and pagination', target: 'discovery' },
+        ],
       },
       {
         title: 'A next step after finding someone',
         body: 'Finding a record was only part of the task. Users wanted to initiate First Draft outreach, add notes, set reminders, and carry out donor-management work.',
+        priority: 'Bring relevant actions into the directory',
+        decisions: [
+          { label: 'First Draft outreach beside donor context', target: 'donor-context' },
+          { label: 'Selection and contextual bulk actions', target: 'bulk-actions' },
+        ],
       },
       {
         title: 'A more connected experience',
         body: 'Fundraisers described friction moving between their CRM, Gravyty, and other tools. They wanted donor information and useful actions closer together.',
+        priority: 'Keep the work of finding donors intact',
+        decisions: [
+          { label: 'A contextual information drawer', target: 'donor-context' },
+          { label: 'Preserved search, filters, and position', target: 'donor-context' },
+        ],
       },
-    ] satisfies DonorDirectoryCardContent[],
+    ],
     shiftHeading: 'What changed after research',
     shift:
       'I started thinking about the directory as an actionable fundraising workspace. A clearer table mattered, but the design also needed to connect finding a donor, understanding their situation, and doing something useful with that information.',
@@ -67,14 +82,6 @@ export const donorDirectoryCaseStudyContent = {
     heading: 'Turning what I learned into design priorities',
     intro:
       'These needs gave me a way to evaluate the interaction decisions: could someone find a donor, inspect the relevant information, and keep moving without starting over?',
-    items: [
-      { need: 'Independent donor discovery', decision: 'Search and filtering', target: 'discovery' },
-      { need: 'Efficient navigation through large datasets', decision: 'Readable tables, sorting, and pagination', target: 'discovery' },
-      { need: 'More donor context', decision: 'A contextual information drawer', target: 'donor-context' },
-      { need: 'A useful next step', decision: 'First Draft outreach beside donor context', target: 'donor-context' },
-      { need: 'Less repetitive work', decision: 'Selection and contextual bulk actions', target: 'bulk-actions' },
-      { need: 'Less workflow disruption', decision: 'Preserved search, filters, and position', target: 'donor-context' },
-    ],
     scope:
       'Notes and reminders were needs raised in discovery; they are not implemented in this reconstruction. The demos illustrate search, filtering, sorting, pagination, selection, local CSV export, and a simulated First Draft request.',
   },
@@ -101,10 +108,12 @@ export const donorDirectoryCaseStudyContent = {
       comparison: [
         {
           title: 'Separate detail page',
+          chosen: false,
           body: 'More space for deep or complex donor work, but leaving the results adds a return step when reviewing several people.',
         },
         {
           title: 'Contextual drawer',
+          chosen: true,
           body: 'A tighter canvas for focused inspection and quick actions. It keeps the directory in place, but is less suited to a long, detailed workflow.',
         },
       ],
@@ -154,14 +163,14 @@ export const donorDirectoryCaseStudyContent = {
     heading: 'What I heard, and what I’d measure today',
     intro:
       'The signals I can speak to are qualitative recollections and a usage update from my product manager. They suggest the directory was useful, but do not establish a measured improvement in efficiency or adoption.',
-    items: [
+    usage: {
+      title: 'First Draft requests from the directory',
+      body: 'My product manager shared usage data showing that users were initiating First Draft requests from the directory. I don’t have a verified rate or comparison to report.',
+    },
+    feedback: [
       {
         title: 'Search and filters resonated',
         body: 'I received positive feedback about being able to search and filter donor information, reinforcing the need for user-directed discovery.',
-      },
-      {
-        title: 'Discovery led to First Draft',
-        body: 'My product manager shared usage data showing that users were initiating First Draft requests from the directory. I don’t have a verified rate or comparison to report.',
       },
       {
         title: 'Customers asked for more',
