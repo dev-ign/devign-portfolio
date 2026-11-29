@@ -73,7 +73,7 @@ const DirectoryTable: React.FC<DirectoryTableProps> = ({
 
   if (isMobile) {
     return (
-      <div className="directory-demo-mobile-list" aria-label="Donors">
+      <div className="directory-demo-mobile-list" role="group" aria-label="Donors">
         {records.map((donor) => {
           const selected = selectedIds.has(donor.id);
           const emphasized = donor.id === emphasizedDonorId;

@@ -44,7 +44,7 @@ export const TimelineItem: React.FC<{ event: DonorHistoryEvent }> = ({ event }) 
 );
 
 export const DonorSummaryMetrics: React.FC<{ donor: DonorRecord }> = ({ donor }) => (
-  <div className="donor-drawer-metrics" aria-label="Donor summary">
+  <div className="donor-drawer-metrics" role="group" aria-label="Donor summary">
     {[
       ['Lifetime giving', currency.format(donor.lifetimeGiving)],
       ['Last gift', currency.format(donor.lastGift)],
@@ -247,6 +247,7 @@ const DonorDetailDrawer: React.FC<DonorDetailDrawerProps> = ({
         id={`${panelId}-${view}`}
         role="tabpanel"
         aria-labelledby={`${panelId}-tab-${view}`}
+        tabIndex={0}
         className="donor-drawer-scroll-region"
       >
         {view === 'overview' && (
@@ -285,11 +286,11 @@ const DonorDetailDrawer: React.FC<DonorDetailDrawerProps> = ({
             <h3 id={detailsTitleId}>Donor details</h3>
             <DonorDetailsList donor={donor} />
             <h4>Tags</h4>
-            <div className="donor-drawer-tags" aria-label="Donor tags">
+            <div className="donor-drawer-tags" role="group" aria-label="Donor tags">
               {donor.tags.map((tag) => <span key={tag}>{tag}</span>)}
             </div>
             <h4>Interests</h4>
-            <div className="donor-drawer-tags donor-drawer-tags--interests" aria-label="Donor interests">
+            <div className="donor-drawer-tags donor-drawer-tags--interests" role="group" aria-label="Donor interests">
               {donor.interests.map((interest) => <span key={interest}>{interest}</span>)}
             </div>
           </section>

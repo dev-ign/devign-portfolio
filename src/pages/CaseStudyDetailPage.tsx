@@ -63,7 +63,7 @@ const CaseStudyDetailPage: React.FC = () => {
       return true;
     };
 
-    if (isMirembe) {
+    if (isMirembe || isDonorDirectory) {
       const initialHash = window.location.hash;
       const aligned = alignCurrentHash();
       if (!aligned) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -131,7 +131,7 @@ const CaseStudyDetailPage: React.FC = () => {
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     return undefined;
-  }, [slug, isMirembe]);
+  }, [slug, isMirembe, isDonorDirectory]);
 
   useEffect(() => {
     if (isTemplateManager) {

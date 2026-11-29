@@ -877,8 +877,7 @@ body[data-page='donor-directory-visual-demo']::after { opacity: 0.035; }
 .directory-demo-main { padding: 24px 24px 0; }
 .directory-demo-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .directory-demo-kicker { color: #68cdb5; font: 500 7px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
-.directory-demo-heading-row h1,
-.directory-demo-heading-row h4 { margin: 7px 0 0; font: 800 clamp(25px, 2.2vw, 34px)/1 var(--font-disp); letter-spacing: -0.035em; }
+.directory-demo-heading { margin: 7px 0 0; font: 800 clamp(25px, 2.2vw, 34px)/1 var(--font-disp); letter-spacing: -0.035em; }
 .directory-demo-heading-row p { margin: 7px 0 0; color: rgba(255, 255, 255, 0.34); font: 400 10px/1.4 var(--font-body); }
 .directory-demo-heading-actions { display: flex; gap: 8px; }
 .directory-demo-button {

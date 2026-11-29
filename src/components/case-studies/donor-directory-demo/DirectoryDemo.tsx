@@ -224,7 +224,7 @@ const DirectoryDemo: React.FC<DirectoryDemoProps> = ({
   }, []);
 
   const MainElement = embedded ? 'div' : 'main';
-  const DemoHeading = embedded ? 'h4' : 'h1';
+  const DemoHeading = embedded ? 'h3' : 'h1';
 
   return (
     <div
@@ -245,14 +245,14 @@ const DirectoryDemo: React.FC<DirectoryDemoProps> = ({
           <span>Campaigns</span>
           <span>Reporting</span>
         </nav>
-        <div className="directory-demo-user" aria-label="Signed in as Jordan Blake">JB</div>
+        <div className="directory-demo-user" role="img" aria-label="Signed in as Jordan Blake">JB</div>
       </header>
 
       <MainElement className="directory-demo-main">
         <section className="directory-demo-heading-row" aria-labelledby={titleId}>
           <div>
             <span className="directory-demo-kicker">Relationship intelligence</span>
-            <DemoHeading id={titleId}>Donor Directory</DemoHeading>
+            <DemoHeading id={titleId} className="directory-demo-heading">Donor Directory</DemoHeading>
             <p>{donorDirectoryRecords.length} fictional records in this interactive sample</p>
           </div>
         </section>
@@ -347,7 +347,7 @@ const DirectoryDemo: React.FC<DirectoryDemoProps> = ({
           onOpenDonor={openDonor}
         />}
 
-        <footer className="directory-demo-pagination" aria-label="Pagination">
+        <footer className="directory-demo-pagination" role="group" aria-label="Pagination">
           <span>Rows per page <strong>{pageSize}</strong></span>
           <span>{rangeStart}–{rangeEnd} of {matchingRecords.length}</span>
           <div>

@@ -160,6 +160,8 @@ test('presents the Donor Directory research, decisions, and credible outcomes at
     'donor-context', 'reusable-system', 'implementation', 'outcome',
   ]);
   expect(screen.getByRole('heading', { name: 'Recommendations weren’t enough' })).toBeInTheDocument();
+  expect(screen.getByText(/How might we give fundraisers more control/).tagName).toBe('P');
+  expect(screen.queryByRole('blockquote')).not.toBeInTheDocument();
   expect(screen.getByText(/Original production assets and source code remain proprietary/)).toBeInTheDocument();
 
   const research = screen.getByRole('region', {
@@ -174,6 +176,10 @@ test('presents the Donor Directory research, decisions, and credible outcomes at
   const priorities = screen.getByRole('region', { name: 'Turning what I learned into design priorities' });
   expect(within(priorities).getByRole('link', { name: 'Search and filtering' })).toHaveAttribute('href', '#discovery');
   expect(within(priorities).getByRole('link', { name: 'A contextual information drawer' })).toHaveAttribute('href', '#donor-context');
+  const [discoveryPriority] = within(priorities).getAllByRole('article');
+  expect(discoveryPriority).toHaveTextContent('Control over discovery');
+  expect(within(discoveryPriority).getByRole('heading')).toHaveTextContent('Let fundraisers choose whom to review');
+  expect(within(discoveryPriority).getByRole('link', { name: 'Search and filtering' })).toBeInTheDocument();
   expect(within(priorities).getByText(/Notes and reminders were needs raised in discovery; they are not implemented/)).toBeInTheDocument();
 
   expect(screen.getByTestId('live-directory-demo-discovery')).toBeInTheDocument();
@@ -226,6 +232,27 @@ test('navigates the Donor Directory story without resetting the working demo', (
   }
   expect(within(demo).getByRole('searchbox', { name: 'Search donors' })).toHaveValue('Martinez');
   expect(within(demo).getByText('3 matching donors')).toBeInTheDocument();
+});
+
+test('moves keyboard focus between the Donor Directory chapter menu and the story', () => {
+  renderCaseStudy('donor-directory');
+  const toggle = screen.getByRole('button', { name: 'Open section navigation' });
+  fireEvent.click(toggle);
+  const problem = screen.getByRole('menuitem', { name: 'The problem' });
+  expect(problem).toHaveFocus();
+
+  fireEvent.keyDown(problem, { key: 'ArrowDown' });
+  const research = screen.getByRole('menuitem', { name: 'Research and discovery' });
+  expect(research).toHaveFocus();
+  fireEvent.keyDown(research, { key: 'Escape' });
+  expect(toggle).toHaveFocus();
+
+  fireEvent.click(toggle);
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Research and discovery' }));
+  expect(screen.getByRole('heading', {
+    name: 'I wanted to understand the workflow before designing the interface.',
+  })).toHaveFocus();
+  expect(window.location.hash).toBe('#research');
 });
 
 test('shows a focused empty state for unsupported case-study slugs', () => {
