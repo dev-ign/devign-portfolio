@@ -165,22 +165,30 @@ test('presents the Donor Directory research, decisions, and credible outcomes at
   expect(screen.getByText(/Original production assets and source code remain proprietary/)).toBeInTheDocument();
 
   const research = screen.getByRole('region', {
-    name: 'I wanted to understand the workflow before designing the interface.',
+    name: 'They wanted faster outreach.',
   });
+  expect(within(research).getByText('Send quick messages')).toBeInTheDocument();
+  expect(within(research).getByRole('heading', { name: 'What happens before a fundraiser clicks Send?' })).toBeInTheDocument();
   expect(within(research).getByText(/champion users, fundraisers, gift officers, fundraising managers, and customer support/)).toBeInTheDocument();
   expect(within(research).getByText(/Representative questions from my recollection/)).toBeInTheDocument();
   expect(within(research).getByText('What information do you need before deciding to engage a donor?')).toBeInTheDocument();
-  expect(within(research).getAllByRole('article')).toHaveLength(3);
-  expect(within(research).getByText(/Fundraisers described friction/)).toBeInTheDocument();
+  const workflow = within(research).getByRole('region', { name: 'One donor, several places to look' });
+  expect(within(workflow).getByText(/Fundraisers described narrowing a CRM list/)).toBeVisible();
+  expect(within(workflow).getByText(/Reconstructed from discovery recollections with fictional donor data/)).toBeVisible();
+  expect(within(workflow).queryByRole('table')).not.toBeInTheDocument();
+  expect(within(research).getByRole('heading', { name: 'The work was deciding whom to contact.' })).toBeInTheDocument();
 
   const priorities = screen.getByRole('region', { name: 'Turning what I learned into design priorities' });
   expect(within(priorities).getByRole('link', { name: 'Search and filtering' })).toHaveAttribute('href', '#discovery');
   expect(within(priorities).getByRole('link', { name: 'A contextual information drawer' })).toHaveAttribute('href', '#donor-context');
-  const [discoveryPriority] = within(priorities).getAllByRole('article');
-  expect(discoveryPriority).toHaveTextContent('Control over discovery');
-  expect(within(discoveryPriority).getByRole('heading')).toHaveTextContent('Let fundraisers choose whom to review');
-  expect(within(discoveryPriority).getByRole('link', { name: 'Search and filtering' })).toBeInTheDocument();
-  expect(within(priorities).getByText(/Notes and reminders were needs raised in discovery; they are not implemented/)).toBeInTheDocument();
+  const [discoveryPriority, contextPriority, outreachPriority] = within(priorities).getAllByRole('article');
+  expect(within(discoveryPriority).getByRole('heading', { level: 3 })).toHaveTextContent('Find the right donor');
+  expect(within(discoveryPriority).getByRole('heading', { level: 4 })).toHaveTextContent('Let fundraisers choose whom to review');
+  expect(within(contextPriority).getByRole('link', { name: 'Preserved search, filters, sort, and position' }))
+    .toHaveAttribute('href', '#donor-context');
+  expect(within(outreachPriority).getByRole('link', { name: 'Request First Draft from the drawer' }))
+    .toHaveAttribute('href', '#donor-context');
+  expect(within(priorities).getByText(/Notes and reminders also came up in discovery/)).toBeInTheDocument();
 
   expect(screen.getByTestId('live-directory-demo-discovery')).toBeInTheDocument();
   expect(screen.getByTestId('live-directory-demo-bulk')).toBeInTheDocument();
@@ -250,7 +258,7 @@ test('moves keyboard focus between the Donor Directory chapter menu and the stor
   fireEvent.click(toggle);
   fireEvent.click(screen.getByRole('menuitem', { name: 'Research and discovery' }));
   expect(screen.getByRole('heading', {
-    name: 'I wanted to understand the workflow before designing the interface.',
+    name: 'They wanted faster outreach.',
   })).toHaveFocus();
   expect(window.location.hash).toBe('#research');
 });

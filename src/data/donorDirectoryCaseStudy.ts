@@ -24,31 +24,45 @@ export const donorDirectoryCaseStudyContent = {
     heading: 'Recommendations weren’t enough',
     paragraphs: [
       'Raise supported nonprofit and higher-education fundraisers working with thousands of donor records. First Draft helped identify donors and generate personalized outreach. But a recommendation didn’t cover every reason a gift officer might want to contact someone.',
-      'Sometimes they already knew the donor. Other times, they wanted to search using their own criteria or fundraising goals. The opportunity was to give them a centralized way to find that person, understand the relationship, and take the next step.',
+      'Sometimes they already knew whom they wanted to contact. Other times, they had a fundraising goal in mind and needed to work out who fit it.',
     ],
     problem:
       'How might we give fundraisers more control over donor discovery and action without disrupting their workflow?',
   },
   research: {
-    heading: 'I wanted to understand the workflow before designing the interface.',
+    heading: 'They wanted faster outreach.',
+    initialRequest:
+      'In early discovery, fundraisers talked about making time for more donor conversations.',
+    reportedNeeds: ['Send quick messages', 'Reach more donors', 'Spend less time on prep'],
+    question: 'What happens before a fundraiser clicks Send?',
     approach:
-      'In customer discovery and usability sessions, I asked users to walk me through their normal work. I took notes and asked open-ended questions about their goals, friction, and expectations. I wanted to understand what they needed to accomplish before asking them to react to an interface.',
+      'I asked users to walk me through their usual work in discovery and usability sessions. I took notes and asked what they needed to know before deciding who to contact and what to say.',
     participants:
-      'I worked with champion users, fundraisers, gift officers, fundraising managers, and customer support to understand the workflow from different perspectives.',
-    questionsHeading: 'The questions behind the design',
+      'I drew on perspectives from champion users, fundraisers, gift officers, fundraising managers, and customer support.',
+    questionsHeading: 'More questions from discovery',
     questionsContext:
-      'Representative questions from my recollection, rather than a standardized interview script:',
+      'Representative questions from my recollection.',
     questions: [
       'Can you walk me through your typical workflow?',
       'Where do you encounter the most friction?',
       'In a fantasy world, what would the perfect product allow you to do?',
       'What information do you need before deciding to engage a donor?',
     ],
-    findingsHeading: 'Three needs shaped the direction',
+    workflowHeading: 'One donor, several places to look',
+    workflowCaption: 'Reconstructed from discovery recollections with fictional donor data.',
+    workflowDescription:
+      'Fundraisers described narrowing a CRM list, checking profiles, giving reports, and past contact, and sometimes looking up a donor’s professional background on a site like LinkedIn. They could return to the CRM to compare candidates before drafting a message.',
+    shiftHeading: 'The work was deciding whom to contact.',
+    shift:
+      'Moving between tools left fundraisers to piece together the relationship themselves. I reframed the directory around finding a donor, understanding the relationship, and taking the next step.',
+  },
+  priorities: {
+    heading: 'Turning what I learned into design priorities',
+    intro: 'Three needs shaped the directory.',
     findings: [
       {
-        title: 'Control over discovery',
-        body: 'Users wanted to find specific donors and filter by criteria that mattered to them. They didn’t always want the AI to decide whom they should engage.',
+        title: 'Find the right donor',
+        body: 'Fundraisers needed to look up a name or narrow thousands of records using their own criteria, alongside AI recommendations.',
         priority: 'Let fundraisers choose whom to review',
         decisions: [
           { label: 'Search and filtering', target: 'discovery' },
@@ -56,34 +70,27 @@ export const donorDirectoryCaseStudyContent = {
         ],
       },
       {
-        title: 'A next step after finding someone',
-        body: 'Finding a record was only part of the task. Users wanted to initiate First Draft outreach, add notes, set reminders, and carry out donor-management work.',
-        priority: 'Bring relevant actions into the directory',
+        title: 'Understand the relationship',
+        body: 'Giving history and past contact helped fundraisers judge whether to reach out. They described looking across several screens and tools for that context.',
+        priority: 'Bring relevant details beside the results',
+        rationale: 'I kept the results in place so a fundraiser could close a record and review the next donor.',
         decisions: [
-          { label: 'First Draft outreach beside donor context', target: 'donor-context' },
-          { label: 'Selection and contextual bulk actions', target: 'bulk-actions' },
+          { label: 'A contextual information drawer', target: 'donor-context' },
+          { label: 'Preserved search, filters, sort, and position', target: 'donor-context' },
         ],
       },
       {
-        title: 'A more connected experience',
-        body: 'Fundraisers described friction moving between their CRM, Gravyty, and other tools. They wanted donor information and useful actions closer together.',
-        priority: 'Keep the work of finding donors intact',
+        title: 'Act on the work already done',
+        body: 'After choosing an individual or a group, fundraisers wanted to move into outreach or donor-management work.',
+        priority: 'Make the next action available in context',
         decisions: [
-          { label: 'A contextual information drawer', target: 'donor-context' },
-          { label: 'Preserved search, filters, and position', target: 'donor-context' },
+          { label: 'Request First Draft from the drawer', target: 'donor-context' },
+          { label: 'Select records and export a CSV', target: 'bulk-actions' },
         ],
       },
     ],
-    shiftHeading: 'What changed after research',
-    shift:
-      'I started thinking about the directory as an actionable fundraising workspace. A clearer table mattered, but the design also needed to connect finding a donor, understanding their situation, and doing something useful with that information.',
-  },
-  priorities: {
-    heading: 'Turning what I learned into design priorities',
-    intro:
-      'These needs gave me a way to evaluate the interaction decisions: could someone find a donor, inspect the relevant information, and keep moving without starting over?',
     scope:
-      'Notes and reminders were needs raised in discovery; they are not implemented in this reconstruction. The demos illustrate search, filtering, sorting, pagination, selection, local CSV export, and a simulated First Draft request.',
+      'Notes and reminders also came up in discovery. The demos cover search, donor review, selection, local CSV export, and a simulated First Draft request.',
   },
   experience: {
     heading: 'Finding the right donor, faster',
