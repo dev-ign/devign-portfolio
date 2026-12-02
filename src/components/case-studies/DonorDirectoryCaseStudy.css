@@ -285,7 +285,71 @@ html:has(.donor-directory-case-study-bg) {
   user-select: none;
 }
 
-.donor-directory-questions,
+.donor-directory-reported-needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin-block-end: 0;
+  padding: 12px 0 0;
+  border-block-start: 1px solid #ebc9ff52;
+  color: var(--donor-accent);
+  font: 650 0.875rem/1.45 var(--font-body);
+  list-style: none;
+}
+
+.donor-directory-research-question,
+.donor-directory-research-insight {
+  display: grid;
+  gap: clamp(16px, 3vw, 40px) var(--donor-column-gap);
+  align-items: start;
+}
+
+.donor-directory-research-question h3,
+.donor-directory-research-insight h3 {
+  max-inline-size: 18ch;
+  margin: 0;
+  color: white;
+  font: 750 clamp(2.25rem, 1.55rem + 3.5vw, 4.625rem)/1.06 var(--font-disp);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.donor-directory-research-question {
+  margin-block-start: clamp(44px, 7vw, 104px);
+}
+
+.donor-directory-research-question h3 {
+  color: var(--donor-accent);
+}
+
+.donor-directory-research-insight h3 {
+  font-size: clamp(2rem, 1.4rem + 2.85vw, 3.875rem);
+}
+
+.donor-directory-research-insight > p {
+  font-size: var(--donor-lead-size);
+  line-height: 1.55;
+}
+
+.donor-directory-research-questions summary {
+  inline-size: fit-content;
+  padding-block: 10px;
+  color: var(--donor-accent);
+  font: 650 0.9375rem/1.45 var(--font-body);
+  cursor: pointer;
+}
+
+.donor-directory-research-questions summary:focus-visible {
+  outline: 2px solid var(--donor-accent);
+  outline-offset: 4px;
+}
+
+.donor-directory-research-questions > .donor-directory-evidence-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-block-start: 8px;
+}
+
 .donor-directory-measurement {
   display: grid;
   gap: var(--donor-column-gap);
@@ -294,7 +358,6 @@ html:has(.donor-directory-case-study-bg) {
   background: #27133652;
 }
 
-.donor-directory-questions-list,
 .donor-directory-evidence-list {
   display: grid;
   align-content: start;
@@ -306,59 +369,19 @@ html:has(.donor-directory-case-study-bg) {
   list-style: disc;
 }
 
-.donor-directory-questions-list {
-  list-style: decimal;
-}
-
-.donor-directory-questions-list li,
 .donor-directory-evidence-list li {
   padding-inline-start: 0.15em;
   text-wrap: pretty;
 }
 
-.donor-directory-questions-list li::marker,
 .donor-directory-evidence-list li::marker {
   color: var(--donor-accent);
 }
 
-.donor-directory-findings,
 .donor-directory-paired-notes,
 .donor-directory-outcome-signals {
   display: grid;
   gap: clamp(22px, 3vw, 40px) var(--donor-column-gap);
-}
-
-.donor-directory-findings {
-  margin-block-start: clamp(18px, 2.5vw, 36px);
-}
-
-.donor-directory-finding {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-content: start;
-  align-items: baseline;
-  column-gap: 14px;
-}
-
-.donor-directory-finding .donor-directory-evidence-copy {
-  grid-column: 2;
-}
-
-.donor-directory-insight-number {
-  color: var(--donor-accent);
-  font: 700 clamp(1.5rem, 1.18rem + 1.1vw, 2.125rem)/1 var(--font-disp);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
-}
-
-.donor-directory-research-shift {
-  display: grid;
-  gap: 14px var(--donor-column-gap);
-  align-items: baseline;
-}
-
-.donor-directory-research-shift p {
-  font-size: var(--donor-lead-size);
 }
 
 #design-priorities,
@@ -368,46 +391,36 @@ html:has(.donor-directory-case-study-bg) {
 
 .donor-directory-priorities {
   display: grid;
-  gap: 0 var(--donor-column-gap);
   max-inline-size: 73rem;
 }
 
 .donor-directory-priority {
   display: grid;
-  gap: 10px var(--donor-column-gap);
-  align-items: baseline;
-  padding-block: clamp(14px, 2vw, 24px);
+  gap: 16px var(--donor-column-gap);
+  padding-block: clamp(20px, 2.25vw, 32px);
+}
+
+.donor-directory-priority:first-child {
+  padding-block-start: 0;
 }
 
 .donor-directory-priority + .donor-directory-priority {
   border-block-start: 1px solid #ebc9ff42;
 }
 
-.donor-directory-priority-finding {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
+.donor-directory-priority-response h4 {
   color: var(--donor-accent);
-}
-
-.donor-directory-priority-finding p {
-  margin: 0;
-  font: 650 var(--donor-body-size)/1.45 var(--font-body);
+  font-size: clamp(1.125rem, 1.02rem + 0.46vw, 1.375rem);
 }
 
 .donor-directory-priority-links {
   display: grid;
   gap: 4px;
-  margin: 0;
+  margin: 8px 0 0;
   padding-inline-start: 1.15em;
   list-style: disc;
   color: var(--donor-reading-color);
   font: 550 var(--donor-body-size)/1.55 var(--font-body);
-}
-
-.donor-directory-priority h3,
-.donor-directory-priority-links {
-  margin-inline-start: 2.5rem;
 }
 
 .donor-directory-priority-links li::marker {
@@ -601,7 +614,6 @@ html:has(.donor-directory-case-study-bg) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .donor-directory-questions-list,
   .donor-directory-evidence-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -612,19 +624,17 @@ html:has(.donor-directory-case-study-bg) {
 }
 
 @media (min-width: 840px) {
-  .donor-directory-questions,
-  .donor-directory-measurement,
-  .donor-directory-research-shift {
+  .donor-directory-measurement {
     grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
   }
 
-  .donor-directory-priority {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.02fr) minmax(0, 1.06fr);
+  .donor-directory-research-question,
+  .donor-directory-research-insight {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   }
 
-  .donor-directory-priority h3,
-  .donor-directory-priority-links {
-    margin-inline-start: 0;
+  .donor-directory-priority {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .donor-directory-workflow {
@@ -674,21 +684,6 @@ html:has(.donor-directory-case-study-bg) {
     padding-block-start: 6px;
   }
 
-  .donor-directory-findings {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .donor-directory-finding {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .donor-directory-finding .donor-directory-evidence-copy {
-    grid-column: 1;
-  }
-
-  .donor-directory-finding .donor-directory-insight-number {
-    margin-block-end: 12px;
-  }
 }
 
 @media (max-width: 639px) {
@@ -699,11 +694,6 @@ html:has(.donor-directory-case-study-bg) {
     inline-size: auto;
     max-block-size: min(70dvh, calc(100dvh - var(--donor-menu-top) - 16px));
     translate: none;
-  }
-
-  .donor-directory-priority h3,
-  .donor-directory-priority-links {
-    margin-inline-start: 0;
   }
 
   .donor-directory-drawer-comparison > article:first-child {

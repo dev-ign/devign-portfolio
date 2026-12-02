@@ -4,6 +4,7 @@ import CaseStudySectionNavigation, {
   type CaseStudySectionLink,
 } from './CaseStudySectionNavigation';
 import DonorDirectoryMetadata from './DonorDirectoryMetadata';
+import DonorDirectoryResearchWorkflow from './DonorDirectoryResearchWorkflow';
 import { donorDirectoryCaseStudyContent as content } from '../../data/donorDirectoryCaseStudy';
 import donorDirectoryHero from '../../assets/case-studies/donor-directory/donor-directory-hero.webp';
 import donorDirectoryDesignToProduction from '../../assets/case-studies/donor-directory/donor-directory-design-to-production.webp';
@@ -262,34 +263,35 @@ const ResearchSection: React.FC = () => (
     className={sectionClassName}
   >
     <div className="donor-directory-section-inner">
-      <SectionTitle id="research" heading={content.research.heading} intro={content.research.approach} split>
-        <p className="donor-directory-prose">{content.research.participants}</p>
+      <SectionTitle id="research" heading={content.research.heading} intro={content.research.initialRequest} split>
+        {/* Safari can drop the implicit list role when list markers are replaced. */}
+        {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
+        <ul className="donor-directory-reported-needs" role="list">
+          {content.research.reportedNeeds.map((need) => <li key={need}>{need}</li>)}
+        </ul>
       </SectionTitle>
-      <section aria-labelledby="research-questions-title" className="donor-directory-section-block donor-directory-questions">
-        <div>
-          <h3 id="research-questions-title" className="donor-directory-evidence-title">{content.research.questionsHeading}</h3>
-          <p className="donor-directory-evidence-copy">{content.research.questionsContext}</p>
-        </div>
-        <ol className="donor-directory-questions-list">
-          {content.research.questions.map((question) => <li key={question}>{question}</li>)}
-        </ol>
-      </section>
-      <section aria-labelledby="research-findings-title" className="donor-directory-section-block">
-        <h3 id="research-findings-title" className="donor-directory-evidence-title">{content.research.findingsHeading}</h3>
-        <div className="donor-directory-findings">
-          {content.research.findings.map((finding, index) => (
-            <article key={finding.title} className="donor-directory-finding">
-              <span aria-hidden="true" className="donor-directory-insight-number">{String(index + 1).padStart(2, '0')}</span>
-              <h4 className="donor-directory-evidence-title">{finding.title}</h4>
-              <p className="donor-directory-evidence-copy">{finding.body}</p>
-            </article>
-          ))}
+      <section aria-labelledby="research-question-title" className="donor-directory-section-block donor-directory-research-question">
+        <h3 id="research-question-title">{content.research.question}</h3>
+        <div className="donor-directory-section-summary">
+          <p className="donor-directory-prose">{content.research.approach}</p>
+          <p className="donor-directory-prose">{content.research.participants}</p>
+          <details className="donor-directory-research-questions">
+            <summary>{content.research.questionsHeading}</summary>
+            <p className="donor-directory-evidence-copy">{content.research.questionsContext}</p>
+            <ul className="donor-directory-evidence-list">
+              {content.research.questions.map((question) => <li key={question}>{question}</li>)}
+            </ul>
+          </details>
         </div>
       </section>
-      <div className="donor-directory-section-block donor-directory-research-shift">
-        <h3 className="donor-directory-evidence-title">{content.research.shiftHeading}</h3>
+      <DonorDirectoryResearchWorkflow />
+      <section
+        aria-labelledby="research-insight-title"
+        className="donor-directory-section-block donor-directory-research-insight"
+      >
+        <h3 id="research-insight-title">{content.research.shiftHeading}</h3>
         <p className="donor-directory-prose">{content.research.shift}</p>
-      </div>
+      </section>
     </div>
   </section>
 );
@@ -305,18 +307,21 @@ const DesignPrioritiesSection: React.FC = () => (
     <div className="donor-directory-section-inner">
       <SectionTitle id="design-priorities" heading={content.priorities.heading} intro={content.priorities.intro} />
       <div className="donor-directory-section-block donor-directory-priorities">
-        {content.research.findings.map(({ title, priority, decisions }, index) => (
-          <article className="donor-directory-priority" key={title}>
+        {content.priorities.findings.map((finding) => (
+          <article className="donor-directory-priority" key={finding.title}>
             <div className="donor-directory-priority-finding">
-              <span aria-hidden="true" className="donor-directory-insight-number">{String(index + 1).padStart(2, '0')}</span>
-              <p><span className="sr-only">Research finding </span>{title}</p>
+              <h3 className="donor-directory-evidence-title">{finding.title}</h3>
+              <p className="donor-directory-evidence-copy">{finding.body}</p>
             </div>
-            <h3 className="donor-directory-evidence-title"><span className="sr-only">Design priority </span>{priority}</h3>
-            <ul className="donor-directory-priority-links" aria-label="Product decisions">
-              {decisions.map(({ label, target }) => (
-                <li key={label}><a href={`#${target}`}>{label}</a></li>
-              ))}
-            </ul>
+            <div className="donor-directory-priority-response">
+              <h4 className="donor-directory-evidence-title">{finding.priority}</h4>
+              {'rationale' in finding && <p className="donor-directory-evidence-copy">{finding.rationale}</p>}
+              <ul className="donor-directory-priority-links" aria-label="Product decisions">
+                {finding.decisions.map(({ label, target }) => (
+                  <li key={label}><a href={`#${target}`}>{label}</a></li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </div>
